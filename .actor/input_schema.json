@@ -1,0 +1,47 @@
+{
+    "$schema": "https://apify.com/schemas/v1/input.ide.json",
+    "title": "0x00sec Forum Scraper",
+    "type": "object",
+    "schemaVersion": 1,
+    "properties": {
+        "startUrls": {
+            "title": "Start URLs",
+            "type": "array",
+            "description": "Direct topic URLs to scrape (e.g. https://forum.0x00sec.org/t/topic-slug/123). Automatically appends .json for API access.",
+            "editor": "requestListSources"
+        },
+        "useLatest": {
+            "title": "Use Latest Topics",
+            "type": "boolean",
+            "description": "Discover topics from the latest topics API.",
+            "default": true
+        },
+        "categoryFilter": {
+            "title": "Category Filter",
+            "type": "array",
+            "description": "Only scrape topics from these category slugs (general, spotlight-discussion, defensive, offensive, web, programming, malware). Empty = all.",
+            "editor": "stringList",
+            "items": { "type": "string" }
+        },
+        "maxItems": {
+            "title": "Max Items",
+            "type": "integer",
+            "description": "Maximum number of topics to scrape.",
+            "minimum": 1
+        },
+        "maxConcurrency": {
+            "title": "Max Concurrency",
+            "type": "integer",
+            "description": "Maximum number of concurrent requests.",
+            "default": 5,
+            "minimum": 1
+        },
+        "proxyConfiguration": {
+            "title": "Proxy Configuration",
+            "type": "object",
+            "description": "Optional proxy configuration.",
+            "editor": "proxy",
+            "sectionCaption": "Proxy"
+        }
+    }
+}
